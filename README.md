@@ -1,7 +1,5 @@
 # OnlyFans Downloader for Chrome
 
-![OnlyFans Downloader UI Banner](https://hlsdownloader.com/screenshot/1280-1024x640.png)
-
 OnlyFans Downloader is a Chrome extension from OFDownloader. It lets you save individual videos and images or download supported media in batches.
 
 [Get the Chrome ZIP](https://hlsdownloader.com/how-to-install-onlyfans-downloader-from-a-zip-file) · [View release notes](https://github.com/mediadown/Onlyfans-Downloader/releases)
