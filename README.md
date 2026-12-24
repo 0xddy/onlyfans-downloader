@@ -1,48 +1,95 @@
-<div align="center">
-  <img src="icon/icon-rounded-rect-128.png" width="96" alt="Onlyfans Downloader">
-  <h1>Onlyfans Downloader</h1>
-  <p>Chrome / Edge 本地导入与使用指南</p>
-</div>
+# OnlyFans Downloader for Chrome
 
----
+![OnlyFans Downloader UI Banner](https://hlsdownloader.com/screenshot/1280-1024x640.png)
 
-## 1. 下载扩展
+OnlyFans Downloader is a Chrome extension from OFDownloader. It lets you save individual videos and images or download supported media in batches.
 
-1. 点击仓库右上方的 **Code**。
-2. 点击 **Download ZIP**。
-3. 将下载的 ZIP 完整解压到一个固定目录。
-4. 确认解压后的目录中可以直接看到 `manifest.json`。
+[Get the Chrome ZIP](https://hlsdownloader.com/how-to-install-onlyfans-downloader-from-a-zip-file) · [View release notes](https://github.com/mediadown/Onlyfans-Downloader/releases)
 
-## 2. 导入浏览器
+## ✨ Features
 
-| 浏览器 | 扩展管理页面 |
-| --- | --- |
-| Google Chrome | `chrome://extensions/` |
-| Microsoft Edge | `edge://extensions/` |
+<table>
+  <tr>
+    <td align="middle">
+      <strong>📥 Download Modes</strong>
+      <hr>
+      <ul align="left">
+        <li>Bulk downloads from the timeline and messages</li>
+        <li>Individual downloads from supported posts</li>
+      </ul>
+    </td>
+    <td align="middle">
+      <strong>⚙️ Customizability</strong>
+      <hr>
+      <ul align="left">
+        <li>Organize downloaded media into folders</li>
+        <li>Choose whether to include previews</li>
+      </ul>
+    </td>
+    <td align="middle">
+      <strong>🔎 Deduplication</strong>
+      <hr>
+      <ul align="left">
+        <li>Skip duplicate media during downloads</li>
+      </ul>
+    </td>
+  </tr>
+</table>
 
-1. 在地址栏打开对应的扩展管理页面。
-2. 开启右上角的 **开发者模式**。
-3. 点击 **加载已解压的扩展程序**。
-4. 选择包含 `manifest.json` 的扩展目录。
-5. 导入完成后，将 **Onlyfans Downloader** 固定到浏览器工具栏。
+## Downloader for onlyfans.com
 
-## 3. 开始使用
+The Chrome extension adds download buttons to supported OnlyFans posts and galleries. Sign in directly on OnlyFans and use the extension for content you have permission to download.
 
-1. 在当前浏览器中登录 OnlyFans。
-2. 打开或刷新 OnlyFans 页面。
-3. 点击浏览器工具栏中的 **Onlyfans Downloader** 图标。
-4. 选择创作者、Media Source、Media Type 和输出文件夹。
-5. 点击开始按钮创建下载任务。
+## 🚀 Installation
 
-## 4. 更新扩展
+### Manual Installation
 
-1. 下载并解压最新代码，覆盖原扩展目录。
-2. 返回扩展管理页面。
-3. 点击 **Onlyfans Downloader** 卡片上的刷新按钮。
-4. 刷新已打开的 OnlyFans 页面。
+1. [Download the Chrome extension ZIP](https://hlsdownloader.com/how-to-install-onlyfans-downloader-from-a-zip-file) and extract it to a folder.
+2. Open `chrome://extensions/` and turn on **Developer mode**.
+3. Click **Load unpacked** and select the folder containing `manifest.json`.
 
----
+See the [illustrated installation guide](https://hlsdownloader.com/how-to-install-onlyfans-downloader-from-a-zip-file) or [verify the ZIP checksum](https://hlsdownloader.com/guide/verify-installer) before installing.
 
-<div align="center">
-  <a href="https://github.com/0xddy/onlyfans-downloader">github.com/0xddy/onlyfans-downloader</a>
-</div>
+### Web Store
+
+The Chrome extension is currently distributed as a ZIP for manual installation.
+
+## 🤔 FAQ
+
+**What can I download with the extension?**  
+You can save supported videos and photos from OnlyFans posts you can access and have permission to download. Protected streams have limited support.
+
+**Why won't Chrome load the extension?**  
+Extract the ZIP first. In **Load unpacked**, select the folder that directly contains `manifest.json`.
+
+**Where can I get help?**  
+Check the [Wiki](https://github.com/mediadown/Onlyfans-Downloader/wiki) or [Discussions](https://github.com/mediadown/Onlyfans-Downloader/discussions). For reproducible bugs, open an [Issue](https://github.com/mediadown/Onlyfans-Downloader/issues) with your Chrome version, extension version, and steps to reproduce.
+
+## 🤝 Contributing to OnlyFans Downloader
+
+Contributions are welcome. Open a [pull request](https://github.com/mediadown/Onlyfans-Downloader/pulls) with your suggested changes.
+
+## 🙏 Support
+
+If you find the extension useful, give this project a star on GitHub.
+
+## Local Widevine device (DRM key service)
+
+This unpacked build resolves DRM content keys locally instead of calling a remote key service.
+
+- The supplied WVD v2 device is packaged at `private/device.wvd`. Replace that file if you need to use another device, then reload the extension in `chrome://extensions/`.
+- On a DRM download, `background.js` handles `Drm.RequestKey` through `ofdl-local-cdm.js`: it builds the Widevine license challenge from the manifest PSSH with the packaged device, requests a license from OnlyFans using the signed-in browser session, and returns the content keys to the existing decryption pipeline.
+- `ofdl-drm-headers.json` is a `declarativeNetRequest` rule that makes the license request carry OnlyFans' expected Origin/Referer headers. It only matches the license endpoint.
+- The device file and derived keys are never sent to a third-party service and are not written to logs.
+
+Only download content you are allowed to access.
+
+### Tests
+
+```text
+node --test tests/cdm.test.mjs
+```
+
+## Disclaimer
+
+OnlyFans is a registered trademark of Fenix International Ltd. This Chrome extension operates independently of Fenix International Ltd.

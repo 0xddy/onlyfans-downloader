@@ -1,14 +1,11 @@
 {
   "extensionName": {
-    "message": "Onlyfans Downloader"
-  },
-  "extensionShortName": {
-    "message": "OFDownloader"
+    "message": "Onlyfans Downloader Chrome"
   },
   "extensionDescription": {
-    "message": "Download authorized images and videos from your active OnlyFans subscriptions."
+    "message": "Bulk download images and videos from my OnlyFans active subscriptions."
   },
-  "internalCommandDescription": {
+  "internalCommand": {
     "message": "Internal command placeholder"
   }
 }

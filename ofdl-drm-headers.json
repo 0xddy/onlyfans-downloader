@@ -1,0 +1,31 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        {
+          "header": "Origin",
+          "operation": "set",
+          "value": "https://onlyfans.com"
+        },
+        {
+          "header": "Referer",
+          "operation": "set",
+          "value": "https://onlyfans.com/"
+        }
+      ]
+    },
+    "condition": {
+      "regexFilter": "^https://onlyfans\\.com/api2/v2/users/media/[0-9]+/drm/(post|message)/[0-9]+\\?type=widevine$",
+      "requestMethods": [
+        "post"
+      ],
+      "resourceTypes": [
+        "xmlhttprequest",
+        "other"
+      ]
+    }
+  }
+]

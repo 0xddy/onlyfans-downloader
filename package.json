@@ -1,0 +1,8 @@
+{
+  "name": "onlyfans-downloader-local-cdm",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/cdm.test.mjs"
+  }
+}

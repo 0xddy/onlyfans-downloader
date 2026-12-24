@@ -1,10 +1,9 @@
 {
   "manifest_version": 3,
-  "default_locale": "en",
   "name": "__MSG_extensionName__",
   "description": "__MSG_extensionDescription__",
-  "version": "2.2.2",
-  "short_name": "__MSG_extensionShortName__",
+  "version": "2.2.4",
+  "short_name": "Onlyfans",
   "icons": {
     "16": "/icon/icon-rect-16.png",
     "48": "/icon/icon-rect-48.png",
@@ -13,33 +12,44 @@
   "action": {},
   "commands": {
     "ofdl:no-op": {
-      "description": "__MSG_internalCommandDescription__"
+      "description": "__MSG_internalCommand__"
     }
   },
   "host_permissions": [
-    "*://*.onlyfans.com/*",
-    "*://r2.hlsdownloader.com/*",
-    "*://api.savemydayapp.com/*"
+    "*://*.onlyfans.com/*"
   ],
   "permissions": [
     "cookies",
     "storage",
     "scripting",
+    "activeTab",
     "tabs",
     "downloads",
-    "downloads.open"
+    "downloads.open",
+    "declarativeNetRequest"
   ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ofdl_drm_license_headers",
+        "enabled": true,
+        "path": "ofdl-drm-headers.json"
+      }
+    ]
+  },
   "content_security_policy": {
-    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';"
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; connect-src 'self' https://onlyfans.com https://*.onlyfans.com blob: data:;"
   },
   "web_accessible_resources": [
     {
       "resources": [
         "assets/wasm/*",
         "assets/opfs-worker*.js",
+        "opfs-host.html",
         "main-world.js",
         "icon/icon-rect-48.png",
-        "icon/icon-rounded-rect-48.png"
+        "icon/icon-rounded-rect-48.png",
+        "assets/dynamicRules.json"
       ],
       "matches": [
         "*://*.onlyfans.com/*"
@@ -72,5 +82,6 @@
       ],
       "world": "ISOLATED"
     }
-  ]
+  ],
+  "default_locale": "en"
 }

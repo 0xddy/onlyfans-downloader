@@ -1,14 +1,11 @@
 {
   "extensionName": {
-    "message": "Onlyfans Downloader"
-  },
-  "extensionShortName": {
-    "message": "OFDownloader"
+    "message": "OnlyFans 下载助手"
   },
   "extensionDescription": {
-    "message": "下载你的 OnlyFans 账号已有权访问的图片和视频。"
+    "message": "批量下载已订阅的 OnlyFans 创作者发布的图片和视频。"
   },
-  "internalCommandDescription": {
+  "internalCommand": {
     "message": "内部命令占位符"
   }
 }

@@ -1,0 +1,36 @@
+.app-header__inner {
+  gap: 8px;
+}
+
+.app-header .ofdl-language {
+  flex-shrink: 0;
+  max-width: 128px;
+  min-height: 32px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #fff;
+  color: #334155;
+  padding: 3px 6px;
+  font: 500 14px/1.5 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.app-header .ofdl-language:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .app-header__inner > :first-child {
+    min-width: 0;
+  }
+  .app-header__inner > :first-child p {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .app-header .ofdl-language {
+    max-width: 100px;
+    font-size: 13px;
+  }
+}
